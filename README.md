@@ -453,6 +453,30 @@ Lancement de la version compilée :
 npm run start
 ```
 
+### Hébergement sur Cloudflare Pages
+
+Depuis la racine du dépôt, utiliser `npm run build` et publier le dossier `out`.
+Cloudflare Pages définit automatiquement `CF_PAGES=1` pour exporter les pages statiques.
+Pour reproduire cet export dans PowerShell, exécuter :
+
+```powershell
+$env:CF_PAGES = "1"
+npm run build
+Remove-Item Env:CF_PAGES
+npx wrangler pages dev out
+```
+
+Déployer depuis le dépôt pour inclure aussi `functions/api/contact.js`.
+Le fichier `public/_routes.json` réserve la fonction à `/api/contact`.
+Le navigateur lit le pôle dans le lien, par exemple `/contact?service=Marketing`.
+
+Dans Cloudflare Pages, définir `NEXT_PUBLIC_SITE_URL` avant la compilation et configurer
+`SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD` et `CONTACT_TO`
+dans les variables et secrets du projet. Enregistrer les identifiants comme secrets.
+Pour le test local avec Wrangler, utiliser `.dev.vars`. Privilégier le port 465
+avec `SMTP_SECURE=true` si le fournisseur propose le TLS direct.
+Vérifier la réception d’un message sur le déploiement de prévisualisation.
+
 ## 14. Résultat attendu
 
 Le résultat final doit positionner Xamogelo comme :

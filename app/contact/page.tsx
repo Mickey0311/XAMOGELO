@@ -11,11 +11,7 @@ export const metadata: Metadata = {
   twitter: { title: "Contact — Xamogelo", description: "Présentez votre projet à l’équipe Xamogelo.", images: [] },
 };
 
-const allowedServices = ["Consulting", "Académie", "Marketing", "Digital", "Studio", "Accompagnement global"];
-
-export default function ContactPage({ searchParams }: { searchParams: { service?: string } }) {
-  const requestedService = typeof searchParams.service === "string" && allowedServices.includes(searchParams.service) ? searchParams.service : "";
-
+export default function ContactPage() {
   return (
     <main className="site-shell contact-page" id="top">
       <SiteHeader />
@@ -35,7 +31,7 @@ export default function ContactPage({ searchParams }: { searchParams: { service?
               <article><small>Réseaux sociaux</small><span>Instagram · Facebook · LinkedIn · TikTok</span><p>Les liens officiels restent à fournir.</p></article>
             </div>
           </div>
-          <div><div className="contact-form-heading"><span>Envoyer une demande</span><p>Les champs marqués sont nécessaires pour orienter correctement votre message.</p></div><ContactForm initialService={requestedService} /></div>
+          <div><div className="contact-form-heading"><span>Envoyer une demande</span><p>Les champs marqués sont nécessaires pour orienter correctement votre message.</p></div><ContactForm /></div>
         </div>
       </section>
       <SiteFooter />

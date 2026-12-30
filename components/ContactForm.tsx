@@ -1,10 +1,19 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
+import { contactServices } from "../lib/contact-services";
 
-export default function ContactForm({ initialService = "" }: { initialService?: string }) {
+export default function ContactForm() {
+  const [initialService, setInitialService] = useState("");
   const [status, setStatus] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const services = new URLSearchParams(window.location.search).getAll("service");
+    if (services.length === 1 && contactServices.includes(services[0])) {
+      setInitialService(services[0]);
+    }
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -35,14 +44,13 @@ export default function ContactForm({ initialService = "" }: { initialService?: 
       </div>
       <div className="field">
         <label htmlFor="service">Pôle recherché</label>
-        <select id="service" name="service" defaultValue={initialService} required>
+        <select key={initialService} id="service" name="service" defaultValue={initialService} required>
           <option value="" disabled>Sélectionnez un pôle</option>
-          <option value="Consulting">Xamogelo Consulting</option>
-          <option value="Académie">Xamogelo Académie</option>
-          <option value="Marketing">Xamogelo Marketing</option>
-          <option value="Digital">Xamogelo Digital</option>
-          <option value="Studio">Xamogelo Studio</option>
-          <option value="Accompagnement global">Accompagnement global</option>
+          {contactServices.map((service) => (
+            <option key={service} value={service}>
+              {service === "Accompagnement global" ? service : `Xamogelo ${service}`}
+            </option>
+          ))}
         </select>
       </div>
       <div className="field"><label htmlFor="message">Votre message</label><textarea id="message" name="message" required placeholder="Parlez-nous de votre projet..." /></div>

@@ -9,6 +9,8 @@ out/
 .env
 .env.local
 .env.*.local
+.dev.vars
+.wrangler/
 
 # Local review and temporary files
 tmp/
